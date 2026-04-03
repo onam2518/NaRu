@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaRu — 설정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#0c0c0c; --bg-card:#141414; --bg-input:#1a1a1a;
+    --border:#242424; --border-focus:#3a3a3a;
+    --text:#e8e8e8; --muted:#666; --hint:#444;
+    --green:#22c55e; --green-dim:#16a34a;
+    --amber:#f59e0b; --red:#ef4444; --blue:#60a5fa; --purple:#a78bfa;
+    --mono:'JetBrains Mono',monospace; --sans:'Geist',system-ui,sans-serif;
+  }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.6; min-height:100vh; padding:0 0 80px; }
+
+  header { border-bottom:1px solid var(--border); padding:20px 32px; display:flex; align-items:center; gap:12px; position:sticky; top:0; background:var(--bg); z-index:10; }
+  .logo { width:28px; height:28px; border:1px solid var(--green); border-radius:6px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; color:var(--green); font-weight:600; flex-shrink:0; }
+  .header-title { font-family:var(--mono); font-size:13px; font-weight:500; }
+  .header-sub { font-size:12px; color:var(--muted); margin-left:auto; font-family:var(--mono); }
+
+  .layout { display:grid; grid-template-columns:1fr 380px; max-width:1200px; margin:0 auto; padding:32px 32px 0; align-items:start; }
+  .sections { padding-right:32px; }
+
+  section { border:1px solid var(--border); border-radius:10px; background:var(--bg-card); overflow:hidden; margin-bottom:10px; }
+  .sec-head { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+  .sec-tag { font-family:var(--mono); font-size:10px; font-weight:600; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+  .sec-label { font-size:13px; font-weight:500; }
+  .dot { width:6px; height:6px; border-radius:50%; background:var(--green); flex-shrink:0; }
+  .dot.a{background:var(--amber)} .dot.b{background:var(--blue)} .dot.p{background:var(--purple)} .dot.r{background:var(--red)}
+  .sec-body { padding:20px; }
+
+  .field { margin-bottom:16px; }
+  .field:last-child { margin-bottom:0; }
+  .fl { display:block; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px; }
+  .fh { font-size:11px; color:var(--hint); margin-top:5px; line-height:1.5; }
+  .frow { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+  input[type=text],input[type=url],input[type=email],input[type=password] {
+    width:100%; background:var(--bg-input); border:1px solid var(--border); border-radius:6px;
+    padding:8px 12px; font-family:var(--mono); font-size:12px; color:var(--text); outline:none; transition:border-color .15s;
+  }
+  input:focus { border-color:var(--border-focus); }
+  input.ro { color:var(--muted); cursor:default; }
+
+  .key-wrap { position:relative; }
+  .key-wrap input { padding-right:44px; }
+  .btn-eye { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--hint); cursor:pointer; font-size:13px; padding:4px; line-height:1; transition:color .1s; }
+  .btn-eye:hover { color:var(--muted); }
+
+  .warn { background:#1a1500; border:1px solid #3a2e00; border-radius:6px; padding:10px 12px; font-size:11px; color:var(--amber); line-height:1.6; margin-bottom:16px; display:flex; gap:8px; }
+
+  .space-list { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+  .sp-item { display:flex; align-items:center; gap:8px; background:var(--bg-input); border:1px solid var(--border); border-radius:6px; padding:8px 10px; }
+  .sp-key { font-family:var(--mono); font-size:12px; font-weight:600; color:var(--green); min-width:80px; }
+  .sp-name { font-size:12px; color:var(--muted); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .btn-rm { background:none; border:none; color:var(--hint); cursor:pointer; font-size:16px; line-height:1; padding:0 2px; border-radius:3px; flex-shrink:0; transition:color .1s; }
+  .btn-rm:hover { color:var(--red); }
+  .add-row { display:flex; gap:6px; }
+  .add-row input:first-child { flex:0 0 90px; }
+  .btn-add { background:#1a2a1a; border:1px solid var(--green-dim); border-radius:6px; color:var(--green); font-family:var(--mono); font-size:12px; font-weight:600; padding:8px 14px; cursor:pointer; white-space:nowrap; transition:background .15s; }
+  .btn-add:hover { background:#1f361f; }
+
+  .tog-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border); }
+  .tog-row:last-child{border-bottom:none;padding-bottom:0} .tog-row:first-child{padding-top:0}
+  .tog-info{flex:1} .tog-title{font-size:13px;color:var(--text)} .tog-desc{font-size:11px;color:var(--hint);margin-top:2px}
+  .tog { position:relative; width:36px; height:20px; flex-shrink:0; margin-left:16px; }
+  .tog input{opacity:0;width:0;height:0;position:absolute}
+  .tog-track { position:absolute; inset:0; background:var(--bg-input); border:1px solid var(--border); border-radius:10px; cursor:pointer; transition:background .15s,border-color .15s; }
+  .tog-track::after { content:''; position:absolute; left:3px; top:3px; width:12px; height:12px; background:var(--hint); border-radius:50%; transition:transform .15s,background .15s; }
+  .tog input:checked+.tog-track{background:#1a2a1a;border-color:var(--green-dim)}
+  .tog input:checked+.tog-track::after{transform:translateX(16px);background:var(--green)}
+  .tog input:disabled+.tog-track{opacity:.4;cursor:not-allowed}
+
+  .rg{display:flex;flex-direction:column;gap:8px}
+  .ri{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:border-color .15s,background .15s;background:var(--bg-input)}
+  .ri:hover{border-color:var(--border-focus)} .ri.sel{border-color:var(--green-dim);background:#111d11}
+  .ri input[type=radio]{display:none}
+  .rdot{width:14px;height:14px;border:1px solid var(--border);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color .15s}
+  .ri.sel .rdot{border-color:var(--green);background:var(--bg-card)}
+  .ri.sel .rdot::after{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
+  .rt{font-size:12px;font-family:var(--mono);color:var(--text)} .rs{font-size:11px;color:var(--hint);margin-left:auto}
+
+  .sidebar{position:sticky;top:80px}
+  .out-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .out-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .out-title{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .btn-cp{background:none;border:1px solid var(--border);border-radius:5px;color:var(--muted);font-family:var(--mono);font-size:10px;padding:4px 10px;cursor:pointer;transition:all .15s}
+  .btn-cp:hover{border-color:var(--border-focus);color:var(--text)} .btn-cp.ok{border-color:var(--green-dim);color:var(--green)}
+  .jpre{padding:16px;font-family:var(--mono);font-size:11px;line-height:1.8;color:#9ca3af;overflow-x:auto;white-space:pre;max-height:380px;overflow-y:auto}
+  .jpre .k{color:#93c5fd} .jpre .s{color:#86efac} .jpre .ss{color:var(--amber)} .jpre .bt{color:var(--green)} .jpre .bf{color:var(--red)} .jpre .n{color:var(--amber)} .jpre .p{color:var(--hint)}
+  .cmdb{padding:14px 16px;font-family:var(--mono);font-size:11px;color:var(--text);line-height:2;overflow-x:auto;white-space:pre}
+  .cmdb .pr{color:var(--green);user-select:none}
+  .btn-dl{display:block;width:calc(100% - 32px);margin:0 16px 16px;background:#1a2a1a;border:1px solid var(--green-dim);border-radius:6px;color:var(--green);font-family:var(--mono);font-size:12px;font-weight:600;padding:10px;cursor:pointer;text-align:center;transition:background .15s}
+  .btn-dl:hover{background:#1f361f}
+  .sbar{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:20px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .si{display:flex;align-items:center;gap:6px} .sv{color:var(--text)}
+  .sd{width:5px;height:5px;border-radius:50%;background:var(--green)} .sd.a{background:var(--amber)} .sd.r{background:var(--red)}
+  ::-webkit-scrollbar{width:4px;height:4px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NR</div>
+  <span class="header-title">naru / settings</span>
+  <span class="header-sub">v6.0</span>
+</header>
+
+<div class="layout">
+<div class="sections">
+
+<!-- 00 개인 설정 -->
+<section>
+  <div class="sec-head"><div class="dot p"></div><span class="sec-tag">00</span><span class="sec-label">개인 설정</span></div>
+  <div class="sec-body">
+    <div class="frow">
+      <div class="field"><label class="fl">이름</label><input type="text" id="u-name" placeholder="홍길동" oninput="upd()"></div>
+      <div class="field"><label class="fl">이메일</label><input type="email" id="u-email" placeholder="you@company.com" oninput="upd()"></div>
+    </div>
+    <div class="field"><label class="fl">팀 / 조직</label><input type="text" id="u-team" placeholder="개발팀" oninput="upd()"></div>
+    <div class="field">
+      <label class="fl">Confluence 도메인</label>
+      <input type="url" id="cf-domain" placeholder="https://yourcompany.atlassian.net" oninput="upd()">
+      <div class="fh">Confluence URL에서 확인. 끝에 슬래시(/) 없이 입력.</div>
+    </div>
+    <div class="field">
+      <label class="fl">주간보고 게시 위치 (상위 페이지 제목)</label>
+      <input type="text" id="cf-parent" placeholder="주간보고 아카이브" oninput="upd()">
+      <div class="fh">Confluence에서 주간보고를 올릴 상위 페이지 이름.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 API 키 -->
+<section>
+  <div class="sec-head"><div class="dot r"></div><span class="sec-tag">01</span><span class="sec-label">API 키</span></div>
+  <div class="sec-body">
+    <div class="warn">
+      <span style="flex-shrink:0;margin-top:1px">⚠</span>
+      <div>입력값은 이 탭 안에서만 존재하며 외부로 전송되지 않습니다. 생성된 <code style="font-family:var(--mono);font-size:10px;color:var(--amber)">settings.json</code>은 로컬에만 저장하고 Git에 커밋하지 마세요.</div>
+    </div>
+    <div class="field">
+      <label class="fl">Atlassian API 토큰</label>
+      <div class="key-wrap">
+        <input type="password" id="atl-token" placeholder="ATATT3x..." oninput="upd()">
+        <button class="btn-eye" onclick="reveal('atl-token',this)">◉</button>
+      </div>
+      <div class="fh"><a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" style="color:var(--blue);text-decoration:none">id.atlassian.com</a>에서 발급. MCP 인증 실패 시 폴백으로 사용.</div>
+    </div>
+    <div class="field">
+      <label class="fl">Anthropic API 키</label>
+      <div class="key-wrap">
+        <input type="password" id="ant-key" placeholder="sk-ant-..." oninput="upd()">
+        <button class="btn-eye" onclick="reveal('ant-key',this)">◉</button>
+      </div>
+      <div class="fh"><a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--blue);text-decoration:none">console.anthropic.com</a>에서 발급. Claude Code 설치 시 이미 설정됐다면 불필요.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 MCP 서버 -->
+<section>
+  <div class="sec-head"><div class="dot"></div><span class="sec-tag">02</span><span class="sec-label">MCP 서버</span></div>
+  <div class="sec-body">
+    <div class="field">
+      <label class="fl">서버 URL</label>
+      <input type="url" id="mcp-url" value="https://mcp.atlassian.com/v1/mcp" class="ro" readonly>
+      <div class="fh">Atlassian Rovo MCP 고정 엔드포인트. 변경 불필요.</div>
+    </div>
+    <div class="field">
+      <label class="fl">Transport</label>
+      <div class="rg" id="tg">
+        <label class="ri sel"><input type="radio" name="transport" value="sse" checked><div class="rdot"></div><span class="rt">sse</span><span class="rs">권장</span></label>
+        <label class="ri"><input type="radio" name="transport" value="http"><div class="rdot"></div><span class="rt">http</span><span class="rs"></span></label>
+      </div>
+    </div>
+    <div class="field"><label class="fl">서버 별칭</label><input type="text" id="mcp-alias" value="atlassian-rovo" oninput="upd()"></div>
+  </div>
+</section>
+
+<!-- 03 대상 스페이스 -->
+<section>
+  <div class="sec-head"><div class="dot a"></div><span class="sec-tag">03</span><span class="sec-label">대상 스페이스</span></div>
+  <div class="sec-body">
+    <div class="space-list" id="space-list"></div>
+    <div class="add-row">
+      <input type="text" id="nk" placeholder="SPACE KEY" style="text-transform:uppercase">
+      <input type="text" id="nn" placeholder="이름 (선택)">
+      <button class="btn-add" onclick="addSp()">+ 추가</button>
+    </div>
+    <div class="fh" style="margin-top:8px">Confluence URL → /wiki/spaces/<strong>DEVWIKI</strong></div>
+  </div>
+</section>
+
+<!-- 04 권한 -->
+<section>
+  <div class="sec-head"><div class="dot b"></div><span class="sec-tag">04</span><span class="sec-label">권한</span></div>
+  <div class="sec-body">
+    <div class="tog-row">
+      <div class="tog-info"><div class="tog-title">무승인 자동 실행</div><div class="tog-desc">모든 작업 승인 없이 자동 실행 (개인 인프라 권장)</div></div>
+      <label class="tog"><input type="checkbox" id="p-all" checked onchange="upd()"><div class="tog-track"></div></label>
+    </div>
+    <div class="tog-row">
+      <div class="tog-info"><div class="tog-title">파일 읽기 / 쓰기</div><div class="tog-desc">_cache/, _reports/, _workspace/ 접근</div></div>
+      <label class="tog"><input type="checkbox" checked disabled><div class="tog-track"></div></label>
+    </div>
+    <div class="tog-row">
+      <div class="tog-info"><div class="tog-title">MCP 호출</div><div class="tog-desc">Atlassian Rovo MCP API 접근</div></div>
+      <label class="tog"><input type="checkbox" checked disabled><div class="tog-track"></div></label>
+    </div>
+  </div>
+</section>
+
+<!-- 05 주간보고 기본값 -->
+<section>
+  <div class="sec-head"><div class="dot"></div><span class="sec-tag">05</span><span class="sec-label">주간보고 기본값</span></div>
+  <div class="sec-body">
+    <div class="field">
+      <label class="fl">기본 보고 기간</label>
+      <div class="rg" id="pg">
+        <label class="ri sel"><input type="radio" name="period" value="this_week" checked><div class="rdot"></div><span class="rt">이번 주 (월~오늘)</span><span class="rs">기본값</span></label>
+        <label class="ri"><input type="radio" name="period" value="last_week"><div class="rdot"></div><span class="rt">지난 주 (월~금)</span><span class="rs"></span></label>
+      </div>
+    </div>
+    <div class="field">
+      <div class="tog-row" style="padding:0;border:none">
+        <div class="tog-info"><div class="tog-title">보고서 생성 후 Confluence 자동 게시</div><div class="tog-desc">비활성 시 _reports/ 로컬 저장만</div></div>
+        <label class="tog"><input type="checkbox" id="auto-pub" onchange="upd()"><div class="tog-track"></div></label>
+      </div>
+    </div>
+    <div class="field"><label class="fl">보고서 저장 경로</label><input type="text" id="rep-dir" value="_reports" oninput="upd()"></div>
+  </div>
+</section>
+
+</div><!-- /sections -->
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="out-card">
+    <div class="out-head"><span class="out-title">.claude/settings.json</span><button class="btn-cp" id="cp-json" onclick="cp('json')">복사</button></div>
+    <div class="jpre" id="j-out"></div>
+    <button class="btn-dl" onclick="dl('settings.json', getJson())">settings.json 다운로드</button>
+  </div>
+  <div class="out-card">
+    <div class="out-head"><span class="out-title">터미널 명령어</span><button class="btn-cp" id="cp-cmd" onclick="cp('cmd')">복사</button></div>
+    <div class="cmdb" id="c-out"></div>
+  </div>
+</div>
+</div><!-- /layout -->
+
+<div class="sbar">
+  <div class="si"><div class="sd r" id="sd-u"></div><span>사용자</span><span class="sv" id="sv-u">미설정</span></div>
+  <div class="si"><div class="sd a"></div><span>스페이스</span><span class="sv" id="sv-sp">0</span></div>
+  <div class="si"><div class="sd a" id="sd-atl"></div><span>Atlassian 토큰</span><span class="sv" id="sv-atl">없음</span></div>
+  <div class="si"><div class="sd a" id="sd-ant"></div><span>Anthropic 키</span><span class="sv" id="sv-ant">없음</span></div>
+</div>
+
+<script>
+let spaces = [];
+
+document.querySelectorAll('input[name=transport]').forEach(r=>{
+  r.addEventListener('change',()=>{
+    document.querySelectorAll('#tg .ri').forEach(e=>e.classList.remove('sel'));
+    r.closest('.ri').classList.add('sel'); upd();
+  });
+});
+document.querySelectorAll('input[name=period]').forEach(r=>{
+  r.addEventListener('change',()=>{
+    document.querySelectorAll('#pg .ri').forEach(e=>e.classList.remove('sel'));
+    r.closest('.ri').classList.add('sel'); upd();
+  });
+});
+document.getElementById('nk').addEventListener('keydown',e=>{if(e.key==='Enter')addSp()});
+
+function reveal(id,btn){
+  const el=document.getElementById(id);
+  if(el.type==='password'){el.type='text';btn.style.color='var(--amber)';}
+  else{el.type='password';btn.style.color='';}
+}
+
+function addSp(){
+  const ke=document.getElementById('nk'), ne=document.getElementById('nn');
+  const key=ke.value.trim().toUpperCase();
+  if(!key||spaces.find(s=>s.key===key)) return;
+  spaces.push({key, name:ne.value.trim()||key});
+  ke.value=''; ne.value='';
+  renderSp(); upd(); ke.focus();
+}
+function rmSp(key){ spaces=spaces.filter(s=>s.key!==key); renderSp(); upd(); }
+function renderSp(){
+  const el=document.getElementById('space-list');
+  el.innerHTML=spaces.length===0
+    ?'<div style="font-size:11px;color:var(--hint);padding:6px 0">등록된 스페이스 없음</div>'
+    :spaces.map(s=>`<div class="sp-item"><span class="sp-key">${s.key}</span><span class="sp-name">${s.name!==s.key?s.name:''}</span><button class="btn-rm" onclick="rmSp('${s.key}')">×</button></div>`).join('');
+  document.getElementById('sv-sp').textContent=spaces.length||'전체';
+}
+
+function build(){
+  const alias=document.getElementById('mcp-alias').value.trim()||'atlassian-rovo';
+  const url=document.getElementById('mcp-url').value.trim();
+  const transport=document.querySelector('input[name=transport]:checked').value;
+  const permAll=document.getElementById('p-all').checked;
+  const period=document.querySelector('input[name=period]:checked').value;
+  const autoPub=document.getElementById('auto-pub').checked;
+  const repDir=document.getElementById('rep-dir').value.trim()||'_reports';
+  const uname=document.getElementById('u-name').value.trim();
+  const uemail=document.getElementById('u-email').value.trim();
+  const uteam=document.getElementById('u-team').value.trim();
+  const cfDomain=document.getElementById('cf-domain').value.trim();
+  const cfParent=document.getElementById('cf-parent').value.trim();
+  const atlTok=document.getElementById('atl-token').value.trim();
+  const antKey=document.getElementById('ant-key').value.trim();
+
+  const cfg={
+    mcpServers:{[alias]:{url,type:transport}},
+    permissions:permAll?{allow:['*'],deny:[]}:{allow:['Read','Write','mcp'],deny:[]},
+  };
+  const user={};
+  if(uname) user.name=uname; if(uemail) user.email=uemail; if(uteam) user.team=uteam;
+  if(Object.keys(user).length) cfg.user=user;
+
+  const cf={};
+  if(cfDomain) cf.domain=cfDomain; if(cfParent) cf.reportParentPage=cfParent;
+  if(Object.keys(cf).length) cfg.confluence=cf;
+
+  const wr={defaultPeriod:period,autoPublish:autoPub,reportsDir:repDir};
+  if(spaces.length) wr.defaultSpaces=spaces.map(s=>s.key);
+  cfg.weeklyReport=wr;
+
+  const ak={};
+  if(atlTok) ak.atlassian=atlTok; if(antKey) ak.anthropic=antKey;
+  if(Object.keys(ak).length) cfg.apiKeys=ak;
+
+  return cfg;
+}
+
+function getJson(){ return JSON.stringify(build(),null,2); }
+
+function hi(json){
+  const sec=['atlassian','anthropic'];
+  return json.split('\n').map(line=>{
+    const isSec=sec.some(k=>line.includes(`"${k}"`));
+    return line
+      .replace(/("[\w@\-\/\.:]+")(\s*:)/g,'<span class="k">$1</span>$2')
+      .replace(/:\s*(".*?")/g,(_,s)=>isSec?`: <span class="ss">${s}</span>`:`: <span class="s">${s}</span>`)
+      .replace(/:\s*(true)/g,': <span class="bt">$1</span>')
+      .replace(/:\s*(false)/g,': <span class="bf">$1</span>')
+      .replace(/:\s*(\d+)/g,': <span class="n">$1</span>')
+      .replace(/([{}\[\],])/g,'<span class="p">$1</span>');
+  }).join('\n');
+}
+
+function upd(){
+  document.getElementById('j-out').innerHTML=hi(getJson());
+
+  const alias=document.getElementById('mcp-alias').value.trim()||'atlassian-rovo';
+  const url=document.getElementById('mcp-url').value.trim();
+  const tr=document.querySelector('input[name=transport]:checked').value;
+  const antKey=document.getElementById('ant-key').value.trim();
+
+  let cmd=`<span class="pr">$</span> claude mcp add ${alias} \\\n  --transport ${tr} \\\n  ${url}`;
+  if(antKey) cmd+=`\n\n<span class="pr">$</span> export ANTHROPIC_API_KEY="${antKey.slice(0,8)}..."`;
+  cmd+=`\n\n<span class="pr">$</span> cd ~/desktop/my-naru\n<span class="pr">$</span> claude`;
+  document.getElementById('c-out').innerHTML=cmd;
+
+  const uname=document.getElementById('u-name').value.trim();
+  document.getElementById('sv-u').textContent=uname||'미설정';
+  document.getElementById('sd-u').className='sd'+(uname?'':' r');
+
+  const atlSet=!!document.getElementById('atl-token').value.trim();
+  document.getElementById('sv-atl').textContent=atlSet?'설정됨':'없음';
+  document.getElementById('sd-atl').className='sd'+(atlSet?'':' a');
+
+  const antSet=!!antKey;
+  document.getElementById('sv-ant').textContent=antSet?'설정됨':'없음';
+  document.getElementById('sd-ant').className='sd'+(antSet?'':' a');
+}
+
+function cp(type){
+  const alias=document.getElementById('mcp-alias').value.trim()||'atlassian-rovo';
+  const url=document.getElementById('mcp-url').value.trim();
+  const tr=document.querySelector('input[name=transport]:checked').value;
+  const text=type==='json'?getJson():`claude mcp add ${alias} --transport ${tr} ${url}`;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.getElementById('cp-'+type);
+    btn.textContent='복사됨'; btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='복사';btn.classList.remove('ok');},2000);
+  });
+}
+
+function dl(name,content){
+  const a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(content);
+  a.download=name; a.click();
+}
+
+renderSp(); upd();
+</script>
+</body>
+</html>

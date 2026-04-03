@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.naru.weekly</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>AGENT_DIR/scripts/run_weekly_report.sh</string>
+    </array>
+
+    <!-- 매주 월요일 09:00 실행 (Weekday: 1=월, 2=화, ..., 7=일) -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>1</integer>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>AGENT_DIR/_logs/launchd_stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>AGENT_DIR/_logs/launchd_stderr.log</string>
+
+    <!-- 시스템 부팅 시 자동 실행: false (스케줄 기반만) -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <!-- 실패 시 자동 재시작: false -->
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>
